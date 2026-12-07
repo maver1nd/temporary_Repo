@@ -22,6 +22,7 @@ export default function Home() {
   const [released, setReleased] = useState(false);
   const [winners, setWinners] = useState<Winner[]>([]);
   const [error, setError] = useState('');
+  const [now, setNow] = useState(Date.now());
 
   useEffect(() => {
     let live = true;
@@ -41,11 +42,12 @@ export default function Home() {
       }
     };
     poll();
-    const id = setInterval(poll, 5000);
-    return () => { live = false; clearInterval(id); };
+    const pollId = setInterval(poll, 5000);
+    const clockId = setInterval(() => setNow(Date.now()), 1000);
+    return () => { live = false; clearInterval(pollId); clearInterval(clockId); };
   }, []);
 
-  const left = at ? Math.max(0, new Date(at).getTime() - (Date.now() + offset)) : null;
+  const left = at ? Math.max(0, new Date(at).getTime() - (now + offset)) : null;
   const units = left === null ? ['--', '--', '--', '--'] : [
     String(Math.floor(left / 86400000)),
     String(Math.floor(left % 86400000 / 3600000)).padStart(2, '0'),

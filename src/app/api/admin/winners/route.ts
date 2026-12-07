@@ -64,7 +64,7 @@ export async function POST(req: NextRequest) {
         const photo = photos[i] as File;
         const photoPath = 'winners/' + randomUUID() + '.' + extension(photo);
         await uploadPhoto(photoPath, photo);
-        members[i].photoPath = photoPath;
+        members[i]!.photoPath = photoPath;
       }
       mainPhoto = photos[0] as File;
     } catch {

@@ -67,8 +67,9 @@ export async function POST(req: NextRequest) {
         members[i]!.photoPath = photoPath;
       }
       mainPhoto = photos[0] as File;
-    } catch {
-      return NextResponse.json({ error: 'Unable to upload all three member photos. Please try again.' }, { status: 500 });
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : 'Unknown storage error';
+      return NextResponse.json({ error: detail }, { status: 500 });
     }
   } else {
     return NextResponse.json({ error: 'Select a valid event.' }, { status: 400 });
@@ -84,8 +85,9 @@ export async function POST(req: NextRequest) {
     photoPath = 'winners/' + id + '.' + extension(mainPhoto);
     try {
       await uploadPhoto(photoPath, mainPhoto);
-    } catch {
-      return NextResponse.json({ error: 'Unable to upload the student photo.' }, { status: 500 });
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : 'Unknown storage error';
+      return NextResponse.json({ error: detail }, { status: 500 });
     }
   }
 

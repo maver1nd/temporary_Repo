@@ -75,7 +75,7 @@ export default function Home() {
             <div className="mt-10 grid gap-6 md:grid-cols-2">
               {events.map(([slug, title], i) => {
                 const isIndividual = slug === 'tech-talk' || slug === 'debugging-war';
-                const positions = isIndividual ? [1] : [1, 2, 3];
+                const positions = [1, 2, 3];
                 return <section key={slug} className="rounded-2xl border border-white/10 bg-white/[.04] p-6">
                   <h3 className="text-xl font-bold"><span className="mr-3 text-amber-300">0{i + 1}</span>{title}</h3>
                   <div className="mt-5 space-y-3">{positions.map(pos => {

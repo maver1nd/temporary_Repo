@@ -116,11 +116,11 @@ export default function Admin() {
             <label>Class<input name="className" required placeholder="II BCA A" className="mt-2 w-full rounded-xl bg-slate-950 p-3" /></label>
           </> : <>
             <label className="md:col-span-2">Team name<input name="teamName" required className="mt-2 w-full rounded-xl bg-slate-950 p-3" /></label>
-            {[1, 2, 3].map(n => <div key={n} className="rounded-xl border border-white/10 p-4 md:col-span-2"><h3 className="mb-3 font-semibold">Team member {n}</h3><div className="grid gap-3 md:grid-cols-2"><label>Name<input name={'member' + n + 'Name'} required className="mt-2 w-full rounded-xl bg-slate-950 p-3" /></label><label>Class<input name={'member' + n + 'Class'} required placeholder="II BCA A" className="mt-2 w-full rounded-xl bg-slate-950 p-3" /></label></div></div>)}
+            {[1, 2, 3].map(n => <div key={n} className="rounded-xl border border-white/10 p-4 md:col-span-2"><h3 className="mb-3 font-semibold">Team member {n}</h3><div className="grid gap-3 md:grid-cols-2"><label>Name<input name={'member' + n + 'Name'} required className="mt-2 w-full rounded-xl bg-slate-950 p-3" /></label><label>Class<input name={'member' + n + 'Class'} required placeholder="II BCA A" className="mt-2 w-full rounded-xl bg-slate-950 p-3" /></label><label className="md:col-span-2">Member {n} photograph<input name={'member' + n + 'Photo'} type="file" required accept="image/jpeg,image/png,image/webp" className="mt-2 w-full" /></label></div></div>)}
           </>}
 
           <label>Prize<input name="prize" required placeholder="₹5,000" className="mt-2 w-full rounded-xl bg-slate-950 p-3" /></label>
-          <label>{selectedEvent.type === 'group' ? 'Team photograph' : 'Student photograph'}<input name="photo" type="file" required accept="image/jpeg,image/png,image/webp" className="mt-2 w-full" /></label>
+          {selectedEvent.type === 'individual' && <label>Student photograph<input name="photo" type="file" required accept="image/jpeg,image/png,image/webp" className="mt-2 w-full" /></label>}
           <button disabled={busy} className="rounded-xl bg-amber-300 p-3 font-bold text-slate-950 md:col-span-2">{busy ? 'Saving…' : 'Save result'}</button>
         </form>
       </section>

@@ -109,7 +109,7 @@ export default function Admin() {
         <h2 className="text-xl font-bold">Add competition result</h2>
         <form onSubmit={add} className="mt-5 grid gap-4 md:grid-cols-2">
           <label>Event<select name="eventSlug" value={eventSlug} onChange={e => setEventSlug(e.target.value)} className="mt-2 w-full rounded-xl bg-slate-950 p-3">{events.map(e => <option key={e.slug} value={e.slug}>{e.title} — {e.type === 'group' ? '3-member team' : 'individual'}</option>)}</select></label>
-          <label>Position<select name="position" className="mt-2 w-full rounded-xl bg-slate-950 p-3">{(selectedEvent.type === 'individual' ? [1] : [1, 2, 3]).map(p => <option key={p} value={p}>{p === 1 ? '1st' : p === 2 ? '2nd' : '3rd'} place</option>)}</select></label>
+          <label>Position<select name="position" className="mt-2 w-full rounded-xl bg-slate-950 p-3">{[1, 2, 3].map(p => <option key={p} value={p}>{p === 1 ? '1st' : p === 2 ? '2nd' : '3rd'} place</option>)}</select></label>
 
           {selectedEvent.type === 'individual' ? <>
             <label>Student name<input name="name" required className="mt-2 w-full rounded-xl bg-slate-950 p-3" /></label>

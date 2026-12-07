@@ -34,8 +34,8 @@ export async function POST(req: NextRequest) {
   if (isIndividual) {
     name = String(f.get('name') || '').trim();
     className = String(f.get('className') || '').trim();
-    if (position !== 1 || !name || !className) {
-      return NextResponse.json({ error: 'Individual events have one winner: 1st place. Enter name and class.' }, { status: 400 });
+    if (![1, 2, 3].includes(position) || !name || !className) {
+      return NextResponse.json({ error: 'Enter the student name, class and a valid 1st, 2nd or 3rd place.' }, { status: 400 });
     }
   } else if (isGroup) {
     teamName = String(f.get('teamName') || '').trim();

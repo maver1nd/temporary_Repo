@@ -13,8 +13,10 @@ model Winner {
   id        String   @id @default(uuid()) @db.Uuid
   eventSlug String   @map("event_slug") @db.VarChar(60)
   position  Int      @db.SmallInt
-  name      String   @db.VarChar(120)
-  className String   @map("class_name") @db.VarChar(80)
+  name      String?  @db.VarChar(120)
+  className String?  @map("class_name") @db.VarChar(80)
+  teamName  String?  @map("team_name") @db.VarChar(120)
+  members   Json     @default("[]") @db.JsonB
   prize     String   @db.VarChar(120)
   photoPath String   @map("photo_path") @db.VarChar(255)
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)

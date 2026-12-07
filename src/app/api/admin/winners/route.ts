@@ -79,7 +79,7 @@ export async function POST(req: NextRequest) {
   const id = randomUUID();
   let photoPath: string;
   if (isGroup) {
-    photoPath = members[0].photoPath!;
+    photoPath = members[0]!.photoPath;
   } else {
     photoPath = 'winners/' + id + '.' + extension(mainPhoto);
     try {

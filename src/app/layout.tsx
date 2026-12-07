@@ -1,18 +1,1 @@
-import type { Metadata } from 'next';
-import './globals.css';
-
-export const metadata: Metadata = {
-  title: "TeckTrek'26 — Competition Results & Winner Reveal Portal",
-  description:
-    'Official competition results, live release countdown, and participant directory for TeckTrek’26.',
-};
-
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <html lang="en">
-      <body className="bg-navy-bg text-text-primary font-sans antialiased selection:bg-accent-purple/30 selection:text-text-primary">
-        {children}
-      </body>
-    </html>
-  );
-}
+import type{Metadata}from'next';import'./globals.css';export const metadata:Metadata={title:"TeckTrek'26 — Results Reveal",description:"Official TeckTrek'26 competition results"};export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="en"><body className="bg-[#080b14] font-sans text-slate-50 antialiased">{children}</body></html>}

@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
   let name: string | null = null;
   let className: string | null = null;
   let teamName: string | null = null;
-  let members: { name: string; className: string; photoPath?: string }[] = [];
+  let members: { name: string; className: string; photoPath: string }[] = [];
   let mainPhoto: File | null = null;
 
   if (isIndividual) {
@@ -52,6 +52,7 @@ export async function POST(req: NextRequest) {
     members = [1, 2, 3].map((i) => ({
       name: String(f.get('member' + i + 'Name') || '').trim(),
       className: String(f.get('member' + i + 'Class') || '').trim(),
+      photoPath: '',
     }));
     const photos = [1, 2, 3].map(i => f.get('member' + i + 'Photo'));
     if (![1, 2, 3].includes(position) || !teamName || members.some(m => !m.name || !m.className)) {

@@ -1,21 +1,33 @@
-generator client { provider = "prisma-client-js" binaryTargets = ["native", "rhel-openssl-3.0.x"] }
-datasource db { provider = "postgresql" url = env("DATABASE_URL") directUrl = env("DIRECT_URL") }
-model Winner {
- id String @id @default(uuid()) @db.Uuid
- eventSlug String @map("event_slug") @db.VarChar(60)
- position Int @db.SmallInt
- name String @db.VarChar(120)
- className String @map("class_name") @db.VarChar(80)
- prize String @db.VarChar(120)
- photoPath String @map("photo_path") @db.VarChar(255)
- createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
- updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
- @@unique([eventSlug, position])
- @@map("winners")
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Winner {
+  id        String   @id @default(uuid()) @db.Uuid
+  eventSlug String   @map("event_slug") @db.VarChar(60)
+  position  Int      @db.SmallInt
+  name      String   @db.VarChar(120)
+  className String   @map("class_name") @db.VarChar(80)
+  prize     String   @db.VarChar(120)
+  photoPath String   @map("photo_path") @db.VarChar(255)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@unique([eventSlug, position])
+  @@map("winners")
+}
+
 model ReleaseSetting {
- id String @id @default("global") @db.VarChar(20)
- releaseAt DateTime? @map("release_at") @db.Timestamptz(6)
- updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
- @@map("release_settings")
+  id        String   @id @default("global") @db.VarChar(20)
+  releaseAt DateTime? @map("release_at") @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("release_settings")
 }

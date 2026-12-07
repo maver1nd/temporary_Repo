@@ -16,7 +16,7 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   if (!await isAdmin()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   const origin = req.headers.get('origin');
-  if (origin && new URL(origin).host !== req.nextUrl.host) return NextResponse.json({ error: 'Invalid origin' }, { status: 403 });
+  if (origin && process.env.NODE_ENV === 'production' && new URL(origin).host !== req.nextUrl.host) return NextResponse.json({ error: 'Invalid origin' }, { status: 403 });
 
   const f = await req.formData();
   const eventSlug = String(f.get('eventSlug') || '');

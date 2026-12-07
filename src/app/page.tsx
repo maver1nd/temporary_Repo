@@ -9,7 +9,7 @@ const events = [
   ['startup-pitch-battle', 'StartUp Pitch Battle'],
 ] as const;
 
-type Member = { name: string; className: string };
+type Member = { name: string; className: string; photoUrl?: string };
 type Winner = {
   id: string; eventSlug: string; position: number; name: string | null;
   className: string | null; teamName: string | null; members: Member[];
@@ -80,7 +80,7 @@ export default function Home() {
                   <div className="mt-5 space-y-3">{positions.map(pos => {
                     const w = winners.find(x => x.eventSlug === slug && x.position === pos);
                     return <div key={pos} className="rounded-xl bg-slate-950 p-3">
-                      {w ? <div className="flex items-center gap-3"><img src={w.photoUrl} alt={w.teamName || w.name || 'Winner'} className="h-14 w-14 rounded-lg object-cover"/><div className="min-w-0 flex-1"><p className="text-[10px] uppercase text-amber-300">{['', '1ST', '2ND', '3RD'][pos]} PLACE</p><p className="truncate font-bold">{w.teamName || w.name}</p>{w.teamName ? <ul className="mt-1 text-xs text-slate-400">{(w.members || []).map((m, idx) => <li key={idx}>{m.name} · {m.className}</li>)}</ul> : <p className="text-xs text-slate-400">{w.className}</p>}</div><span className="text-xs text-amber-200">{w.prize}</span></div> : <p className="text-sm text-slate-500">{pos === 1 ? '1st' : pos === 2 ? '2nd' : '3rd'} place not announced</p>}
+                      {w ? <div className="flex items-center gap-3"><img src={w.photoUrl} alt={w.teamName || w.name || 'Winner'} className="h-14 w-14 rounded-lg object-cover"/><div className="min-w-0 flex-1"><p className="text-[10px] uppercase text-amber-300">{['', '1ST', '2ND', '3RD'][pos]} PLACE</p><p className="truncate font-bold">{w.teamName || w.name}</p>{w.teamName ? <div className="mt-3 grid grid-cols-3 gap-2">{(w.members || []).map((m, idx) => <div key={idx} className="min-w-0 text-center"><img src={m.photoUrl} alt={m.name} className="mx-auto h-16 w-16 rounded-full object-cover"/><p className="mt-1 break-words text-xs font-semibold">{m.name}</p><p className="text-[10px] text-slate-400">{m.className}</p></div>)}</div> : <p className="text-xs text-slate-400">{w.className}</p>}</div><span className="text-xs text-amber-200">{w.prize}</span></div> : <p className="text-sm text-slate-500">{pos === 1 ? '1st' : pos === 2 ? '2nd' : '3rd'} place not announced</p>}
                     </div>;
                   })}</div>
                 </section>;

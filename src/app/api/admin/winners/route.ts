@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
       update: { name, className, teamName, members, prize, photoPath },
     });
     return NextResponse.json({ winner }, { status: 201 });
-  } catch (e) {
-    return NextResponse.json({ error: e instanceof Error ? e.message : 'Unable to save winner' }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: 'Unable to save winner' }, { status: 500 });
   }
 }

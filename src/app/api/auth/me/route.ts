@@ -1,0 +1,1 @@
+import{NextResponse}from'next/server';import{isAdmin}from'@/lib/auth/session';export async function GET(){return NextResponse.json({authenticated:await isAdmin()})}

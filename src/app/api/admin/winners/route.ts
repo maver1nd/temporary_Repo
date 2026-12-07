@@ -6,7 +6,6 @@ import { uploadPhoto } from '@/lib/storage/supabase';
 
 const individualEvents = ['tech-talk', 'debugging-war'];
 const groupEvents = ['tech-debate', 'startup-pitch-battle'];
-const events = [...individualEvents, ...groupEvents];
 
 export async function GET() {
   if (!await isAdmin()) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });

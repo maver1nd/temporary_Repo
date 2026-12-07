@@ -10,7 +10,11 @@ export async function GET() {
   const winners = await prisma.winner.findMany({ orderBy: [{ eventSlug: 'asc' }, { position: 'asc' }] });
   return NextResponse.json({
     winners: winners.map(({ id, eventSlug, position, name, className, teamName, members, prize }) => ({
-      id, eventSlug, position, name, className, teamName, members, prize, photoUrl: '/api/winner-photo/' + id,
+      id, eventSlug, position, name, className, teamName,
+      members: Array.isArray(members) ? (members as { name: string; className: string }[]).map((member, index) => ({
+        name: member.name, className: member.className, photoUrl: '/api/winner-photo/' + id + '?member=' + index,
+      })) : [],
+      prize, photoUrl: '/api/winner-photo/' + id,
     })),
   }, { headers: { 'Cache-Control': 'no-store' } });
 }
